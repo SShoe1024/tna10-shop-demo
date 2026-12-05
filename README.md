@@ -1,11 +1,43 @@
 # That's Not A 10 — 3D shop entrance demo
 
-A standalone, interactive 3D shop-entrance preview for That's Not A 10.
+Standalone demo of an interactive vendor-table shop for thatsnota10.com. Hosted at https://sshoe1024.github.io/tna10-shop-demo/.
 
-This is a **placeholder demo only**. The slabs, cards, names, and prices are sample listings, not real products or inventory. Nothing here is for sale. The store is not connected to Shopify or Square yet.
+This is **not** the live site and is **not** in the `SShoe1024/thats-not-a-10` repo. Do not publish it to thatsnota10.com without the CEO's approval.
 
-This repository is not the live website and is not connected to [thatsnota10.com](https://www.thatsnota10.com).
+## What it is
 
-Open the demo: https://sshoe1024.github.io/tna10-shop-demo/
+Tap **Shop** and the camera walks up to the table (about 3 seconds). Three Zion-style cases sit on the logo table cover: Pokémon Slabs, One Piece Slabs, and More Slabs. Drag to look around, or tap a case to fly in and open that category's store grid. **Skip** goes straight to the store. Prices are "Price TBD", quantity is 1, and Add to cart is disabled. The DEMO badge stays on.
 
-Lighting/background: "Events Hall Interior" HDRI by Dimitrios Savva and Jarod Guest, Poly Haven (CC0), https://polyhaven.com/a/events_hall_interior
+The slabs in the cases are photos of Scott's own inventory. Cert numbers and barcodes are blurred because this demo is public.
+
+## Adding or replacing slab photos
+
+1. Photograph the slab straight-on, well lit, with as little glare as possible. Crop tight to the slab front (the photo should show the real graded case and label).
+2. Blur the cert number and barcode on the label so they are not readable. The demo is public — never ship a readable cert.
+3. Save a compressed JPEG under `public/photos/`, around 360×604, aiming to keep all photos together under about 1.5 MB.
+4. Add or edit an entry in `public/products.json`:
+
+```json
+{
+  "id": "unique-slug",
+  "category": "pokemon",
+  "name": "Card name #number",
+  "image": "photos/unique-slug.jpg",
+  "price": "Price TBD"
+}
+```
+
+`category` must be one of `pokemon`, `onepiece`, or `more`. Each case shows up to 9 slabs. Fewer than 9 are laid out centered (4 becomes a 2×2, 7 becomes 3-2-2) with empty gaps — they are not filled with placeholders.
+
+A helper that crops, straightens, lightly color-corrects, and re-blurs cert areas lives at `scripts/process-slabs.py` (edit the source list in that file if the input photos change).
+
+## Build and test
+
+```bash
+npx vite build && cp dist/index.html shop-demo.html
+# public/ (HDRI, products.json, photos) is copied into dist/ automatically
+python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
+node test.mjs   # Playwright + /usr/bin/google-chrome; writes shots/
+```
+
+GitHub Pages publishes from `SShoe1024/tna10-shop-demo` (the built `dist/` contents on `main`).

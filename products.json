@@ -1,0 +1,144 @@
+{
+  "products": [
+    {
+      "id": "rayquaza-ex",
+      "category": "pokemon",
+      "name": "Rayquaza ex #85",
+      "image": "photos/rayquaza-ex.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "gengar",
+      "category": "pokemon",
+      "name": "Gengar #94",
+      "image": "photos/gengar.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "gengar-ex-sir",
+      "category": "pokemon",
+      "name": "Gengar ex SIR #154",
+      "image": "photos/gengar-ex-sir.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "mew-vmax",
+      "category": "pokemon",
+      "name": "Mew VMAX #114",
+      "image": "photos/mew-vmax.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "pikachu-ex-sir",
+      "category": "pokemon",
+      "name": "Pikachu ex SIR #277",
+      "image": "photos/pikachu-ex-sir.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "charizard",
+      "category": "pokemon",
+      "name": "Charizard #4",
+      "image": "photos/charizard.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "ns-zoroark-ex-sir",
+      "category": "pokemon",
+      "name": "N's Zoroark ex SIR #286",
+      "image": "photos/ns-zoroark-ex-sir.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "umbreon-vmax",
+      "category": "pokemon",
+      "name": "Umbreon VMAX #215",
+      "image": "photos/umbreon-vmax.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "mega-gengar-ex-sir",
+      "category": "pokemon",
+      "name": "Mega Gengar ex SIR #284",
+      "image": "photos/mega-gengar-ex-sir.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "luffy",
+      "category": "onepiece",
+      "name": "Monkey D. Luffy Alternate Art #010",
+      "image": "photos/luffy.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "shanks",
+      "category": "onepiece",
+      "name": "Shanks Manga Alternate Art #022",
+      "image": "photos/shanks.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "ace",
+      "category": "onepiece",
+      "name": "Portgas D. Ace Manga Alternate Art #119",
+      "image": "photos/ace.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "kaido",
+      "category": "onepiece",
+      "name": "Kaido Manga Alternate Art #062",
+      "image": "photos/kaido.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "son-gohan",
+      "category": "more",
+      "name": "Son Gohan Alternate Art (DBS)",
+      "image": "photos/son-gohan.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "seraphine-kda",
+      "category": "more",
+      "name": "Seraphine K/DA Alternate Art",
+      "image": "photos/seraphine-kda.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "tucker-scott-auto",
+      "category": "more",
+      "name": "Tucker/Scott Signature Dual Tunes",
+      "image": "photos/tucker-scott-auto.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "kaisa-kda",
+      "category": "more",
+      "name": "Kai'Sa K/DA Alternate Art",
+      "image": "photos/kaisa-kda.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "kaisa-kda-2",
+      "category": "more",
+      "name": "Kai'Sa K/DA Alternate Art (2)",
+      "image": "photos/kaisa-kda-2.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "akali-kda",
+      "category": "more",
+      "name": "Akali K/DA Alternate Art",
+      "image": "photos/akali-kda.jpg",
+      "price": "Price TBD"
+    },
+    {
+      "id": "panam-palmer",
+      "category": "more",
+      "name": "Panam Palmer (Cyberpunk)",
+      "image": "photos/panam-palmer.jpg",
+      "price": "Price TBD"
+    }
+  ]
+}
