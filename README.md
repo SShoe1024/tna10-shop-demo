@@ -7,3 +7,5 @@ This is a **placeholder demo only**. The slabs, cards, names, and prices are sam
 This repository is not the live website and is not connected to [thatsnota10.com](https://www.thatsnota10.com).
 
 Open the demo: https://sshoe1024.github.io/tna10-shop-demo/
+
+Lighting/background: "Events Hall Interior" HDRI by Dimitrios Savva and Jarod Guest, Poly Haven (CC0), https://polyhaven.com/a/events_hall_interior
