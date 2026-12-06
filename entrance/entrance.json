@@ -1,0 +1,82 @@
+{
+ "placeholder": false,
+ "variants": {
+  "desktop": {
+   "width": 1920,
+   "height": 1080,
+   "first": [
+    {
+     "src": "entrance/first-desktop-1280.webp",
+     "w": 1280
+    },
+    {
+     "src": "entrance/first-desktop-1920.webp",
+     "w": 1920
+    }
+   ],
+   "last": [
+    {
+     "src": "entrance/last-desktop-1280.webp",
+     "w": 1280
+    },
+    {
+     "src": "entrance/last-desktop-1920.webp",
+     "w": 1920
+    }
+   ],
+   "video": [
+    {
+     "src": "entrance/walkup-desktop.mp4",
+     "type": "video/mp4"
+    }
+   ],
+   "audio": true,
+   "frames": 97,
+   "hotspots": {
+    "slabs": [
+     24,
+     51
+    ],
+    "singles": [
+     74,
+     51
+    ]
+   },
+   "placeholder": false
+  },
+  "phone": {
+   "width": 1080,
+   "height": 1920,
+   "first": [
+    {
+     "src": "entrance/first-phone-720.webp",
+     "w": 720
+    },
+    {
+     "src": "entrance/first-phone-1080.webp",
+     "w": 1080
+    }
+   ],
+   "last": [
+    {
+     "src": "entrance/last-phone-720.webp",
+     "w": 720
+    },
+    {
+     "src": "entrance/last-phone-1080.webp",
+     "w": 1080
+    }
+   ],
+   "video": [
+    {
+     "src": "entrance/walkup-phone.mp4",
+     "type": "video/mp4"
+    }
+   ],
+   "audio": true,
+   "frames": 97,
+   "hotspots": {},
+   "placeholder": false
+  }
+ }
+}

@@ -1,63 +1,39 @@
-# That's Not A 10 — 3D shop entrance demo
+# That's Not A 10 — shop preview (demo)
 
-Standalone demo of an interactive vendor-table shop for thatsnota10.com. Hosted at https://sshoe1024.github.io/tna10-shop-demo/.
+A single page, one scroll area: a **booth entrance** (still + optional ~4 s walk-up video), then the **inventory grid** with search and filters. No 3D / WebGL, no framework (about 4 KB of gzipped JS). DEMO · NOT FOR SALE: prices are "Price TBD", Qty 1, Add to cart is disabled.
 
-This is **not** the live site and is **not** in the `SShoe1024/thats-not-a-10` repo. Do not publish it to thatsnota10.com without the CEO's approval.
+Published from `SShoe1024/tna10-shop-demo` (built `dist/` on `main`) at https://sshoe1024.github.io/tna10-shop-demo/. The earlier three.js version is kept in `legacy-3d/` for reference (not built).
 
-## What it is
+## Entrance
+- Opens instantly on the **first frame** of the walk-up video (a sharp WebP, preloaded). Buttons: **Walk up to the table** and **Browse cards** (scrolls straight to the grid, never waits on the video).
+- The video plays once per session automatically (muted); afterwards the button reads **Replay entrance**. Skip and a Sound toggle (only if the video has audio) sit over the video. Esc skips.
+- When the video ends it cuts to the **last frame** still (same crop, no drift). **Shop Slabs** / **Shop Singles** buttons sit over the left/right displays (desktop, positioned in % of the still; the stage keeps the still's aspect ratio so they stay on the tables when resized). They set the Type filter and scroll to the inventory.
+- Phones (<= 700 px wide) use the separate 9:16 framing, with large Slabs / Singles buttons below the image.
+- Reduced motion, Save-Data, a shared filter URL, a returning visitor in the same session, a blocked autoplay or a failed video all open/fall back to the final still with working buttons.
 
-Tap **Shop** and the camera walks up to the table (about 3 seconds). Two 6 ft tables sit side by side wearing Scott's real show table cover (front drop `public/tablecover/front.webp`, tabletop `top.webp`; originals in `assets-src/tablecover/`).
-
-- **Slabs table:** three Zion-style cases: Pokémon Slabs, One Piece Slabs, More Slabs.
-- **Singles table:** three clear acrylic stair risers of toploaders (Pokémon Singles, One Piece Singles, More Singles). Riser size and layout follow `products.json` (up to 48 per category; leftover spots stay empty and centered). A small SINGLES placard sits on the table.
-- **Scott** stands behind the tables as a still cutout from his booth photo (`assets-src/scott-booth-still.png`), standing fully behind the tables, cropped at the table top so his hands sit on the back edge. It is a flat billboard (no video, no depth warp). `?q=low` uses the same still (`scott/scott-still.webp`).
-- **Backdrop** is Scott's own hall photo (`assets-src/hall-plate-scott-hires.png`, 4K master) as a camera-matched plate on a curved wall around the overview camera. The 3D floor is a shadow catcher only, so the tables sit on the photo's concrete. `hall/plate.webp` (2560 wide) is used on desktop, `hall/plate-lo.webp` (1600 wide) on phones and `?q=low`. The HDRI is used only for lighting and reflections.
-- Bottom buttons (Slabs / Both / Singles) or tapping a table jump the camera between tables. Drag to look around, or tap a case to fly in and open that category's store grid. **Skip** goes straight to the store. Prices are "Price TBD", quantity is 1, and Add to cart is disabled. The DEMO badge stays on.
-
-The slabs in the cases are photos of Scott's own inventory. Cert numbers and barcodes are blurred because this demo is public.
-
-## Adding or replacing slab photos
-
-1. Photograph the slab straight-on, well lit, with as little glare as possible. Crop tight to the slab front (the photo should show the real graded case and label).
-2. Blur the cert number and barcode on the label so they are not readable. The demo is public — never ship a readable cert.
-3. Save a compressed JPEG under `public/photos/`, around 360×604, aiming to keep all photos together under about 1.5 MB.
-4. Add or edit an entry in `public/products.json`:
-
-```json
-{
-  "id": "unique-slug",
-  "category": "pokemon",
-  "name": "Card name #number",
-  "image": "photos/unique-slug.jpg",
-  "price": "Price TBD"
-}
-```
-
-`category` must be one of `pokemon`, `onepiece`, `more` (slabs, up to 9 each) or `pokemon_s`, `onepiece_s`, `more_s` (singles; riser layout is driven by how many entries you add). Singles photos go in `public/photos/singles/` as ~600px-tall WebP, tightly cropped to the card front. A crop helper is `scripts/process-singles.py`. Fewer than 9 are laid out centered (4 becomes a 2×2, 7 becomes 3-2-2) with empty gaps — they are not filled with placeholders.
-
-A helper that crops, straightens, lightly color-corrects, and re-blurs cert areas lives at `scripts/process-slabs.py` (edit the source list in that file if the input photos change).
-
-## Build and test
-
+### Replacing the entrance assets
+Put the videos in `assets-src/entrance/` (names: `walkup-16x9.mp4` desktop 16:9, `walkup-9x16.mp4` phone 9:16; `desktop.mp4` / `phone.mp4` also work), then:
 ```bash
-npx vite build && cp dist/index.html shop-demo.html
-# public/ (HDRI, products.json, photos) is copied into dist/ automatically
-python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
-node test.mjs   # Playwright + /usr/bin/google-chrome; writes shots/
-```
-
-GitHub Pages publishes from `SShoe1024/tna10-shop-demo` (the built `dist/` contents on `main`).
-
-## Regenerating Scott and the hall plate
-
-```bash
-# new still of Scott (hands-on-table booth photo at assets-src/scott-booth-still.png)
-python3 scripts/build-scott-still.py
-# needs python3, rembg, numpy, scipy, opencv-python-headless, pillow
-# then tune size/placement in src/main.js (SCOTT_H, SCOTT_Z, SCOTT_Y0) or with URL knobs sh/sz/sy/sx
-# new hall photo: replace assets-src/hall-plate-scott-hires.png (16:9), then
-python3 scripts/build-hall-plate.py
+python3 scripts/build-entrance.py   # needs ffmpeg, ffprobe, pillow
 npx vite build
 ```
+It encodes H.264 MP4 (CRF raised until each file is <= ~1.5 MB; WebM only if clearly smaller), keeps the audio track if present, and cuts the **first and last frame from the encoded MP4** as 2 WebP sizes each (so the hand-offs are pixel-aligned with what was played). Separate keyframe images are not used. Without videos it generates a clearly-labelled placeholder from `assets-src/scott-booth-still.png`.
+Button positions for the desktop final still are `HOTSPOTS` in `scripts/build-entrance.py` (percent x,y of the centre; currently slabs 24,51 and singles 74,51). The output list lives in `public/entrance/entrance.json`, which `vite.config.js` inlines into the page.
 
-URL tuning knobs: `?q=low|high`, `plate=hi|lo`, `pw`, `py`, `pfov`, `hor`, `bg`, `sh` (Scott height in metres), `sz`, `sy`, `sx`.
+## Inventory data
+`public/products.json` (inlined into the page at build time). Fields: `id`, `title`, `name`, `image` (+ `w`,`h`), `game` (pokemon | onepiece | other), `type` (slab | single), `grader` (PSA | BGS | CGC | TAG | Raw), `grade` (number or null), `gradeLabel`, `set`, `number`, `variant`, `year`, `price` ("Price TBD"), `sample` (true shows a "Sample item" tag), `order` (display order; higher = newer).
+`python3 scripts/build-products.py` regenerates the extra fields from the table inside it. Slab grader/grade/set/number were **read off the slab labels visible in Scott's photos** (cert numbers stay blurred); singles are Raw with no grade, and a set is only filled when the original listing named it. Scott should confirm before real listings.
+Photos: slabs ~360x604 JPEG in `public/photos/`, singles ~600 px WebP in `public/photos/singles/` (helpers: `scripts/process-slabs.py`, `scripts/process-singles.py`). Slab photos must keep cert numbers/barcodes blurred (this site is public).
+
+## Grid
+Search (name, set, number, grader, grade; accent-insensitive; all words must match), filters Game / Type / Grader / Grade (multi-select, OR within a group, AND across), live counts per option, chips, Clear all, result count, sort (Featured / Newest / Name), URL-synced (`?find=&game=&type=&grader=&grade=&sort=`), mobile bottom-sheet filter drawer, empty state.
+
+## Build and test
+```bash
+npm install
+python3 scripts/build-entrance.py && npx vite build        # dist/ (HTML + one 4 KB JS file; CSS is inlined)
+python3 -m http.server 8793 --bind 127.0.0.1 --directory dist
+node tests/entrance.mjs http://127.0.0.1:8793/ v3          # entrance, buttons, keyboard, reduced motion, blocked video, shared URL
+node tests/grid.mjs http://127.0.0.1:8793/ v3g             # search, each filter, combos, empty state, URL share, sort
+```
+Tests use Playwright + /usr/bin/google-chrome and write screenshots to `shots/rev/`.
