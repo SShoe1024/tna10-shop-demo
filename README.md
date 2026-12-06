@@ -7,18 +7,18 @@ Published from `SShoe1024/tna10-shop-demo` (built `dist/` on `main`) at https://
 ## Entrance
 - Opens instantly on the **first frame** of the walk-up video (a sharp WebP, preloaded). Buttons: **Walk up to the table** and **Browse cards** (scrolls straight to the grid, never waits on the video).
 - The video plays once per session automatically (muted); afterwards the button reads **Replay entrance**. Skip and a Sound toggle (only if the video has audio) sit over the video. Esc skips.
-- When the video ends it cuts to the **last frame** still (same crop, no drift). **Shop Slabs** / **Shop Singles** buttons sit over the left/right displays (desktop, positioned in % of the still; the stage keeps the still's aspect ratio so they stay on the tables when resized). They set the Type filter and scroll to the inventory.
+- When the video ends it holds on its last frame, then crossfades (~250 ms) to a sharp still of Scott's booth photo (`booth-1.png` desktop, `booth1-9x16.jpg` phone) when that photo lines up with the video. If the photo is noticeably misaligned, the still is the video's own last frame, upscaled and sharpened. **Shop Slabs** / **Shop Singles** buttons sit over the left/right tabletops (desktop, positioned in % of the still; the stage keeps the still's aspect ratio so they stay on the tables when resized). They set the Type filter and scroll to the inventory.
 - Phones (<= 700 px wide) use the separate 9:16 framing, with large Slabs / Singles buttons below the image.
-- Reduced motion, Save-Data, a shared filter URL, a returning visitor in the same session, a blocked autoplay or a failed video all open/fall back to the final still with working buttons.
+- Reduced motion, Save-Data, a shared filter URL, a returning visitor in the same session, a blocked autoplay or a failed video all open/fall back to the final still with working buttons. Skip / Esc / a failed play cut straight to the still (no crossfade).
 
 ### Replacing the entrance assets
-Put the videos in `assets-src/entrance/` (names: `walkup-16x9.mp4` desktop 16:9, `walkup-9x16.mp4` phone 9:16; `desktop.mp4` / `phone.mp4` also work), then:
+Put the videos (and optional end-still photos) in `assets-src/entrance/`. Preferred names: `walkup-booth1-16x9.mp4` (desktop 16:9), `walkup-booth1-9x16.mp4` (phone 9:16), `booth-1.png` (sharp 16:9 end still), `booth1-9x16.jpg` (9:16 end still). `walkup-16x9.mp4` / `walkup-9x16.mp4` / `desktop.mp4` / `phone.mp4` also work. Then:
 ```bash
 python3 scripts/build-entrance.py   # needs ffmpeg, ffprobe, pillow
 npx vite build
 ```
-It encodes H.264 MP4 (CRF raised until each file is <= ~1.5 MB; WebM only if clearly smaller), keeps the audio track if present, and cuts the **first and last frame from the encoded MP4** as 2 WebP sizes each (so the hand-offs are pixel-aligned with what was played). Separate keyframe images are not used. Without videos it generates a clearly-labelled placeholder from `assets-src/scott-booth-still.png`.
-Button positions for the desktop final still are `HOTSPOTS` in `scripts/build-entrance.py` (percent x,y of the centre; currently slabs 24,51 and singles 74,51). The output list lives in `public/entrance/entrance.json`, which `vite.config.js` inlines into the page.
+It encodes H.264 MP4 (CRF raised until each file is <= ~1.5 MB; WebM only if clearly smaller) and keeps the audio track if present. Opening stills are the first frame of the encoded MP4 (2 WebP sizes). Ending stills prefer the booth photo, exported as sharp WebP at ~1600w and ~2560w (desktop) or 720w and 1080w (phone), after a shift check against the encoded last frame. Without videos it generates a clearly-labelled placeholder from `assets-src/scott-booth-still.png`.
+Button positions for the desktop final still are `HOTSPOTS` in `scripts/build-entrance.py` (percent x,y of the centre; currently slabs 28,47.5 and singles 69.5,47.5, measured on booth-1). The output list lives in `public/entrance/entrance.json`, which `vite.config.js` inlines into the page.
 
 ## Inventory data
 `public/products.json` (inlined into the page at build time). Fields: `id`, `title`, `name`, `image` (+ `w`,`h`), `game` (pokemon | onepiece | other), `type` (slab | single), `grader` (PSA | BGS | CGC | TAG | Raw), `grade` (number or null), `gradeLabel`, `set`, `number`, `variant`, `year`, `price` ("Price TBD"), `sample` (true shows a "Sample item" tag), `order` (display order; higher = newer).

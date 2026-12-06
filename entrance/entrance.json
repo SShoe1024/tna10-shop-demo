@@ -2,8 +2,8 @@
  "placeholder": false,
  "variants": {
   "desktop": {
-   "width": 1920,
-   "height": 1080,
+   "width": 2560,
+   "height": 1440,
    "first": [
     {
      "src": "entrance/first-desktop-1280.webp",
@@ -16,12 +16,12 @@
    ],
    "last": [
     {
-     "src": "entrance/last-desktop-1280.webp",
-     "w": 1280
+     "src": "entrance/last-desktop-1600.webp",
+     "w": 1600
     },
     {
-     "src": "entrance/last-desktop-1920.webp",
-     "w": 1920
+     "src": "entrance/last-desktop-2560.webp",
+     "w": 2560
     }
    ],
    "video": [
@@ -34,15 +34,16 @@
    "frames": 97,
    "hotspots": {
     "slabs": [
-     24,
-     51
+     28,
+     47.5
     ],
     "singles": [
-     74,
-     51
+     69.5,
+     47.5
     ]
    },
-   "placeholder": false
+   "placeholder": false,
+   "endSource": "photo"
   },
   "phone": {
    "width": 1080,
@@ -76,7 +77,8 @@
    "audio": true,
    "frames": 97,
    "hotspots": {},
-   "placeholder": false
+   "placeholder": false,
+   "endSource": "photo"
   }
  }
 }
