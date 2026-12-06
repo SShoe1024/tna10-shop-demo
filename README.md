@@ -9,7 +9,8 @@ This is **not** the live site and is **not** in the `SShoe1024/thats-not-a-10` r
 Tap **Shop** and the camera walks up to the table (about 3 seconds). Two 6 ft tables sit side by side wearing Scott's real show table cover (front drop `public/tablecover/front.webp`, tabletop `top.webp`; originals in `assets-src/tablecover/`).
 
 - **Slabs table:** three Zion-style cases: Pokémon Slabs, One Piece Slabs, More Slabs.
-- **Singles table:** two clear acrylic stair risers of toploaders (Pokémon Singles, One Piece Singles, 12 each) plus a small SINGLES placard.
+- **Singles table:** three clear acrylic stair risers of toploaders (Pokémon Singles, One Piece Singles, More Singles). Riser size and layout follow `products.json` (up to 48 per category; leftover spots stay empty and centered). A small SINGLES placard sits on the table.
+- **Scott** stands behind the tables waving (looping muted video with a chroma-key shader; falls back to a still if the video can't play or on `?q=low`).
 - Bottom buttons (Slabs / Both / Singles) or tapping a table jump the camera between tables. Drag to look around, or tap a case to fly in and open that category's store grid. **Skip** goes straight to the store. Prices are "Price TBD", quantity is 1, and Add to cart is disabled. The DEMO badge stays on.
 
 The slabs in the cases are photos of Scott's own inventory. Cert numbers and barcodes are blurred because this demo is public.
@@ -31,7 +32,7 @@ The slabs in the cases are photos of Scott's own inventory. Cert numbers and bar
 }
 ```
 
-`category` must be one of `pokemon`, `onepiece`, `more` (slabs, up to 9 each) or `pokemon_s`, `onepiece_s` (singles, up to 12 each; `image` may be null for a generic placeholder card back). Singles photos should be a straight-on, tightly cropped card front (about 252×352). Fewer than 9 are laid out centered (4 becomes a 2×2, 7 becomes 3-2-2) with empty gaps — they are not filled with placeholders.
+`category` must be one of `pokemon`, `onepiece`, `more` (slabs, up to 9 each) or `pokemon_s`, `onepiece_s`, `more_s` (singles; riser layout is driven by how many entries you add). Singles photos go in `public/photos/singles/` as ~600px-tall WebP, tightly cropped to the card front. A crop helper is `scripts/process-singles.py`. Fewer than 9 are laid out centered (4 becomes a 2×2, 7 becomes 3-2-2) with empty gaps — they are not filled with placeholders.
 
 A helper that crops, straightens, lightly color-corrects, and re-blurs cert areas lives at `scripts/process-slabs.py` (edit the source list in that file if the input photos change).
 
