@@ -10,7 +10,7 @@ Tap **Shop** and the camera walks up to the table (about 3 seconds). Two 6 ft ta
 
 - **Slabs table:** three Zion-style cases: Pokémon Slabs, One Piece Slabs, More Slabs.
 - **Singles table:** three clear acrylic stair risers of toploaders (Pokémon Singles, One Piece Singles, More Singles). Riser size and layout follow `products.json` (up to 48 per category; leftover spots stay empty and centered). A small SINGLES placard sits on the table.
-- **Scott** stands behind the tables waving as a 2.5D figure: one packed looping muted video (`scott/scott-wave-3d.mp4`, 720x960 per panel at 30 fps: colour | alpha matte | monocular depth from Depth Anything V2 small, side by side) drives a displaced plane. The matte is baked offline (real alpha from Content Creator's VP9-alpha clip, so it also works on iOS Safari) and the relief fades to the flat plane at the outline, so there is no key fringe, tearing or stretch. If the video can't play, or on `?q=low`, it uses an RGBA still plus a depth map (`scott/scott-still*.webp`).
+- **Scott** stands behind the tables as a still cutout from his booth photo (`assets-src/scott-booth-still.png`), cropped at the table top so the 3D tables occlude below and his hands sit on the table edge. It is a flat billboard (no video, no depth warp). `?q=low` uses the same still (`scott/scott-still.webp`).
 - **Backdrop** is Scott's own hall photo (`assets-src/hall-plate-scott-hires.png`, 4K master) as a camera-matched plate on a curved wall around the overview camera. The 3D floor is a shadow catcher only, so the tables sit on the photo's concrete. `hall/plate.webp` (2560 wide) is used on desktop, `hall/plate-lo.webp` (1600 wide) on phones and `?q=low`. The HDRI is used only for lighting and reflections.
 - Bottom buttons (Slabs / Both / Singles) or tapping a table jump the camera between tables. Drag to look around, or tap a case to fly in and open that category's store grid. **Skip** goes straight to the store. Prices are "Price TBD", quantity is 1, and Add to cart is disabled. The DEMO badge stays on.
 
@@ -51,14 +51,13 @@ GitHub Pages publishes from `SShoe1024/tna10-shop-demo` (the built `dist/` conte
 ## Regenerating Scott and the hall plate
 
 ```bash
-# new Scott clip (green-screen mp4, optionally with a VP9-alpha webm of the same frames)
-npm run build:scott -- assets-cc/scott-wave-loop.mp4 --alpha assets-cc/scott-wave-loop-alpha.webm \
-    --crop 50:187:940:1253 --size 720x960 --fps 30 --crf 26
-# no alpha file: leave out --alpha and the matte is unmixed from the green screen. Crop is x:y:w:h in source pixels (3:4).
-# needs python3, numpy, scipy, opencv-python-headless, onnxruntime, pillow, ffmpeg (with libvpx for the webm)
+# new still of Scott (hands-on-table booth photo at assets-src/scott-booth-still.png)
+python3 scripts/build-scott-still.py
+# needs python3, rembg, numpy, scipy, opencv-python-headless, pillow
+# then tune size/placement in src/main.js (SCOTT_H, SCOTT_Z, SCOTT_Y0) or with URL knobs sh/sz/sy/sx
 # new hall photo: replace assets-src/hall-plate-scott-hires.png (16:9), then
 python3 scripts/build-hall-plate.py
 npx vite build
 ```
 
-If the new clip frames Scott differently, adjust `--crop` and the plane size `WAVE_H` / `WAVE_Y0` in `src/main.js`. URL tuning knobs: `?q=low|high`, `plate=hi|lo`, `pw`, `py`, `pfov`, `hor`, `bg`, `wd`.
+URL tuning knobs: `?q=low|high`, `plate=hi|lo`, `pw`, `py`, `pfov`, `hor`, `bg`, `sh` (Scott height in metres), `sz`, `sy`, `sx`.
