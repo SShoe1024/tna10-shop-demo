@@ -16,6 +16,10 @@
    ],
    "last": [
     {
+     "src": "entrance/last-desktop-1280.webp",
+     "w": 1280
+    },
+    {
      "src": "entrance/last-desktop-1600.webp",
      "w": 1600
     },
@@ -46,26 +50,18 @@
    "endSource": "photo"
   },
   "phone": {
-   "width": 1080,
-   "height": 1920,
+   "width": 1280,
+   "height": 720,
    "first": [
     {
-     "src": "entrance/first-phone-720.webp",
-     "w": 720
-    },
-    {
-     "src": "entrance/first-phone-1080.webp",
-     "w": 1080
+     "src": "entrance/first-desktop-1280.webp",
+     "w": 1280
     }
    ],
    "last": [
     {
-     "src": "entrance/last-phone-720.webp",
-     "w": 720
-    },
-    {
-     "src": "entrance/last-phone-1080.webp",
-     "w": 1080
+     "src": "entrance/last-desktop-1280.webp",
+     "w": 1280
     }
    ],
    "video": [
@@ -78,7 +74,8 @@
    "frames": 97,
    "hotspots": {},
    "placeholder": false,
-   "endSource": "photo"
+   "endSource": "photo",
+   "videoWidth": 1280
   }
  }
 }
