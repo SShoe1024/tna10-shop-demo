@@ -10,7 +10,8 @@ Tap **Shop** and the camera walks up to the table (about 3 seconds). Two 6 ft ta
 
 - **Slabs table:** three Zion-style cases: Pokémon Slabs, One Piece Slabs, More Slabs.
 - **Singles table:** three clear acrylic stair risers of toploaders (Pokémon Singles, One Piece Singles, More Singles). Riser size and layout follow `products.json` (up to 48 per category; leftover spots stay empty and centered). A small SINGLES placard sits on the table.
-- **Scott** stands behind the tables waving (looping muted video with a chroma-key shader; falls back to a still if the video can't play or on `?q=low`).
+- **Scott** stands behind the tables waving as a 2.5D figure: one packed looping muted video (colour left / monocular depth right, from Depth Anything V2 small) drives a displaced plane with a chroma-key shader. If the video can't play, or on `?q=low`, it uses a keyed still plus a single depth map (`scott/scott-still*.webp`).
+- **Backdrop** is a curved photo backdrop (`hall/backdrop.webp`, generated card-show hall); the HDRI is used only for lighting and reflections.
 - Bottom buttons (Slabs / Both / Singles) or tapping a table jump the camera between tables. Drag to look around, or tap a case to fly in and open that category's store grid. **Skip** goes straight to the store. Prices are "Price TBD", quantity is 1, and Add to cart is disabled. The DEMO badge stays on.
 
 The slabs in the cases are photos of Scott's own inventory. Cert numbers and barcodes are blurred because this demo is public.
