@@ -139,6 +139,174 @@
       "name": "Panam Palmer (Cyberpunk)",
       "image": "photos/panam-palmer.jpg",
       "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-1",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #1",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-2",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #2",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-3",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #3",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-4",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #4",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-5",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #5",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-6",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #6",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-7",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #7",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-8",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #8",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-9",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #9",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-10",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #10",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-11",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #11",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "pokemon_s-12",
+      "category": "pokemon_s",
+      "name": "Placeholder Pokémon single #12",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-1",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #1",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-2",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #2",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-3",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #3",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-4",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #4",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-5",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #5",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-6",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #6",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-7",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #7",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-8",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #8",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-9",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #9",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-10",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #10",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-11",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #11",
+      "image": null,
+      "price": "Price TBD"
+    },
+    {
+      "id": "onepiece_s-12",
+      "category": "onepiece_s",
+      "name": "Placeholder One Piece single #12",
+      "image": null,
+      "price": "Price TBD"
     }
   ]
 }
