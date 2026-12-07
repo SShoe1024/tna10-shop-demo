@@ -1,0 +1,76 @@
+{
+ "slabs": [
+  {
+   "id": "charizard",
+   "title": "Charizard",
+   "sub": "Pokémon 30C · #4 Classic Collection",
+   "grade": "PSA 10",
+   "game": "pokemon",
+   "colors": [
+    "#ff6a1f",
+    "#d4321c"
+   ],
+   "tex": "slabs/charizard.webp"
+  },
+  {
+   "id": "luffy",
+   "title": "Monkey D. Luffy",
+   "sub": "One Piece EB02 · #010 Alternate Art",
+   "grade": "PSA 10",
+   "game": "onepiece",
+   "colors": [
+    "#e8232f",
+    "#7a1fa8"
+   ],
+   "tex": "slabs/luffy.webp"
+  },
+  {
+   "id": "umbreon-vmax",
+   "title": "Umbreon VMAX",
+   "sub": "Pokémon Evolving Skies · #215",
+   "grade": "PSA 10",
+   "game": "pokemon",
+   "colors": [
+    "#22d3c5",
+    "#3a5bd9"
+   ],
+   "tex": "slabs/umbreon-vmax.webp"
+  },
+  {
+   "id": "shanks",
+   "title": "Shanks",
+   "sub": "One Piece OP17 · #022 Manga Alternate Art",
+   "grade": "PSA 10",
+   "game": "onepiece",
+   "colors": [
+    "#e0303a",
+    "#1f9e6a"
+   ],
+   "tex": "slabs/shanks.webp"
+  },
+  {
+   "id": "gengar-ex-sir",
+   "title": "Gengar ex",
+   "sub": "Pokémon 30C · #154 Special Illustration Rare",
+   "grade": "PSA 10",
+   "game": "pokemon",
+   "colors": [
+    "#8a3dff",
+    "#ff4f8b"
+   ],
+   "tex": "slabs/gengar-ex-sir.webp"
+  },
+  {
+   "id": "pikachu-ex-sir",
+   "title": "Pikachu ex",
+   "sub": "Pokémon ASC · #277 Special Illustration Rare",
+   "grade": "PSA 10",
+   "game": "pokemon",
+   "colors": [
+    "#ffc629",
+    "#ff6fa8"
+   ],
+   "tex": "slabs/pikachu-ex-sir.webp"
+  }
+ ]
+}

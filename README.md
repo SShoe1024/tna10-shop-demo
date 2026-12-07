@@ -54,3 +54,21 @@ node tests/entrance.mjs http://127.0.0.1:8793/ v3          # entrance, buttons, 
 node tests/grid.mjs http://127.0.0.1:8793/ v3g             # search, each filter, combos, empty state, URL share, sort
 ```
 Tests use Playwright + /usr/bin/google-chrome and write screenshots to `shots/rev/`.
+
+## Homepage concept: `/home-3d/` (WD-8)
+https://sshoe1024.github.io/tna10-shop-demo/home-3d/ is a **homepage concept** for thatsnota10.com (not live, `noindex`). A big graded slab floats in a dark space, lit and with a soft shadow and a color glow matched to the card. The page uses very little text.
+- **Hero:** a poster paints instantly. The poster is a still rendered headlessly from the same Three.js scene, so the hand-off is seamless. After load and idle (or on first interaction), `src/home3d/scene.js` lazy-loads Three.js (~130 KB gzipped, its own chunk). The real-time slab is built from two rounded acrylic halves (transmission, clearcoat), the photo insert, a branded back, and a view-dependent glare. It floats, follows the pointer, and tilts with device orientation when the browser sends it without asking. It never shows a permission prompt.
+- **Software GL:** real-time mode only runs on a hardware GPU. Software GL (SwiftShader/llvmpipe) stays on the poster. Add `?force3d=1` to force it, for testing and recordings.
+- **Featured slabs:** arrows, swipe, or ←/→ cycle six featured slabs (Pokémon + One Piece). The slab spins once and the glow color shifts.
+- **Scroll:** scroll moves the slab and drives the sections:
+  - Cleaning: a light sweep.
+  - Pre-grading: an exploded view with gold centering guides.
+  - Restoration: the slab turns to the back.
+  - Shop.
+  - Contact.
+- **Reduced motion:** a static poster hero with no scroll motion.
+- **Rebuild assets:**
+  - `python3 scripts/build-home3d.py` builds the textures, colors and logo.
+  - Then `npx vite build`, serve `dist/`, and run `node tests/home3d-render.mjs`. This makes transparent posters from `?render=<id>`.
+  - Then `python3 scripts/posters-home3d.py` and `npx vite build` again.
+- **Tests:** `node tests/home3d.mjs` takes screenshots at 390x844, 844x390 and 1280x800, plus reduced motion. `node tests/home3d-record.mjs` makes the recordings.
