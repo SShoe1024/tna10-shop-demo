@@ -1,6 +1,6 @@
 # That's Not A 10 — shop preview (demo)
 
-A single page, one scroll area: a **booth entrance** (still + optional ~4 s walk-up video), then the **inventory grid** with search and filters. No 3D / WebGL, no framework (about 4 KB of gzipped JS). DEMO · NOT FOR SALE: prices are "Price TBD", Qty 1, Add to cart is disabled.
+A single page, one scroll area: a **booth entrance** (still + optional ~4 s walk-up video), then the **inventory grid** with search and filters. No 3D / WebGL, no framework (about 8 KB of gzipped JS). DEMO · NOT FOR SALE: prices are "Price TBD", Qty 1, Add to cart is disabled.
 
 Published from `SShoe1024/tna10-shop-demo` (built `dist/` on `main`) at https://sshoe1024.github.io/tna10-shop-demo/. The earlier three.js version is kept in `legacy-3d/` for reference (not built).
 
@@ -25,6 +25,22 @@ Button positions for the desktop overlay are `HOTSPOTS` in `scripts/build-entran
 `public/products.json` (inlined into the page at build time). Fields: `id`, `title`, `name`, `image` (+ `w`,`h`), `game` (pokemon | onepiece | other), `type` (slab | single), `grader` (PSA | BGS | CGC | TAG | Raw), `grade` (number or null), `gradeLabel`, `set`, `number`, `variant`, `year`, `price` ("Price TBD"), `sample` (true shows a "Sample item" tag), `order` (display order; higher = newer).
 `python3 scripts/build-products.py` regenerates the extra fields from the table inside it. Slab grader/grade/set/number were **read off the slab labels visible in Scott's photos** (cert numbers stay blurred); singles are Raw with no grade, and a set is only filled when the original listing named it. Scott should confirm before real listings.
 Photos: slabs ~360x604 JPEG in `public/photos/`, singles ~600 px WebP in `public/photos/singles/` (helpers: `scripts/process-slabs.py`, `scripts/process-singles.py`). Slab photos must keep cert numbers/barcodes blurred (this site is public).
+
+## Spatial browsing ("Browse the table")
+After the walk-up lands on the booth photo, four display cases on the tables are tap/click hotspots (`src/spatial.js`, `CASES`; rects are percentages of `assets-src/entrance/booth-1.png`, read off the real photo):
+
+| Case (photo) | Shows | Items |
+|---|---|---|
+| Slab stands, left table end | Slabs · Pokémon | 9 |
+| Card box, left table | Singles · Pokémon | 14 |
+| Card box, right table | Singles · One Piece & more | 15 |
+| Slab stands, right table end | Slabs · One Piece & more | 11 |
+
+- Tap a case: the booth photo zooms (CSS `transform` on the photo layer; the full-resolution `booth/booth-zoom.webp`, ~570 KB, is fetched on first hover/focus/tap only) and a tray lists the placeholder items from `products.json`. Prev/next hops between cases; "See all of these in the grid" applies the matching Type + Game filters.
+- Tap an item: large viewer. Drag (touch or mouse) tilts it in CSS 3D with a moving glare that eases back on release; arrow keys tilt too. Shows title, set, grader/grade, Price TBD, Qty 1, disabled Add to cart and the DEMO · NOT FOR SALE tag.
+- Escape / Back: viewer -> case -> booth, focus returns to where you came from. "Browse the table" buttons (desktop button bar, phone row under Shop Slabs/Singles) open the first case.
+- `prefers-reduced-motion`: instant zoom, no tilt or glare. Works inside `?embed=1`. Tray sits over the photo on desktop, below it on phones, and docks to the bottom on short landscape screens.
+- Rebuild the zoom image with `python3 scripts/build-zoom.py`; test with `node tests/spatial.mjs http://127.0.0.1:8793/ tag` (screenshots in `shots/spatial/`).
 
 ## Grid
 Search (name, set, number, grader, grade; accent-insensitive; all words must match), filters Game / Type / Grader / Grade (multi-select, OR within a group, AND across), live counts per option, chips, Clear all, result count, sort (Featured / Newest / Name), URL-synced (`?find=&game=&type=&grader=&grade=&sort=`), mobile bottom-sheet filter drawer, empty state.
